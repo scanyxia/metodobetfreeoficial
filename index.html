@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>BETFREE IA — Recupere o controle</title>
+<meta name="description" content="Apoio diário guiado por IA para quem quer abandonar o vício em apostas.">
+<meta name="theme-color" content="#0A0E17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     PHONE FRAME — on desktop this centers everything like a phone
+============================================================ -->
+<div class="phone-frame">
+<div class="phone-screen" id="phoneScreen">
+
+  <!-- ============================================================
+       AUTENTICAÇÃO — verificação de sessão / login / cadastro
+  ============================================================ -->
+  <section class="screen screen-auth active" id="screen-authgate">
+    <div class="auth-gate-body">
+      <div class="brand"><span class="brand-mark">●</span> BETFREE <span class="brand-accent">IA</span></div>
+      <div class="auth-spinner" aria-hidden="true"></div>
+      <p class="auth-gate-text">Verificando sua sessão...</p>
+    </div>
+  </section>
+
+  <section class="screen screen-auth" id="screen-login" data-scrollable>
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">●</span> BETFREE <span class="brand-accent">IA</span></div>
+      <h1 class="auth-title">Entrar</h1>
+      <p class="auth-sub">Acesse sua conta para continuar sua jornada.</p>
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail">E-mail</label>
+        <input type="text" id="loginEmail" autocomplete="username" placeholder="seu@email.com" required>
+        <label for="loginPassword">Senha</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+        <p id="loginError" class="form-msg"></p>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+      <a href="#" id="linkToForgot" class="auth-link">Esqueci minha senha</a>
+      <p class="auth-switch">Não tem conta? <a href="#" id="linkToSignup">Criar conta</a></p>
+    </div>
+  </section>
+
+  <section class="screen screen-auth" id="screen-signup" data-scrollable>
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">●</span> BETFREE <span class="brand-accent">IA</span></div>
+      <h1 class="auth-title">Criar conta</h1>
+      <p class="auth-sub">Seu acesso passa por uma aprovação antes de liberar o app.</p>
+      <form id="signupForm" class="auth-form">
+        <label for="signupName">Nome</label>
+        <input type="text" id="signupName" autocomplete="name" maxlength="60" required>
+        <label for="signupEmail">E-mail</label>
+        <input type="email" id="signupEmail" autocomplete="email" required>
+        <label for="signupPassword">Senha</label>
+        <input type="password" id="signupPassword" autocomplete="new-password" minlength="6" required>
+        <label for="signupPasswordConfirm">Confirmar senha</label>
+        <input type="password" id="signupPasswordConfirm" autocomplete="new-password" minlength="6" required>
+        <p id="signupError" class="form-msg"></p>
+        <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+      </form>
+      <p class="auth-switch">Já tem conta? <a href="#" id="linkToLogin">Entrar</a></p>
+    </div>
+  </section>
+
+  <section class="screen screen-auth" id="screen-pending" data-scrollable>
+    <div class="auth-card auth-card-center">
+      <span class="auth-status-icon">⏳</span>
+      <h1 class="auth-title">Cadastro realizado com sucesso!</h1>
+      <p class="auth-sub">Seu acesso está aguardando aprovação. Assim que o administrador aprovar seu cadastro, você poderá entrar normalmente.</p>
+      <button id="pendingRefresh" class="btn btn-secondary btn-block">Já fui aprovado, verificar novamente</button>
+      <button id="pendingLogout" class="btn btn-ghost btn-block">Sair</button>
+    </div>
+  </section>
+
+  <section class="screen screen-auth" id="screen-blocked" data-scrollable>
+    <div class="auth-card auth-card-center">
+      <span class="auth-status-icon">🚫</span>
+      <h1 class="auth-title">Acesso bloqueado</h1>
+      <p class="auth-sub">Seu acesso ao BETFREE IA foi bloqueado pelo administrador. Se você acredita que isso é um engano, entre em contato com quem administra sua conta.</p>
+      <button id="blockedLogout" class="btn btn-ghost btn-block">Sair</button>
+    </div>
+  </section>
+
+  <section class="screen screen-auth" id="screen-forgot" data-scrollable>
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">●</span> BETFREE <span class="brand-accent">IA</span></div>
+      <h1 class="auth-title">Esqueci minha senha</h1>
+      <p class="auth-sub">Informe seu e-mail para receber um link de redefinição.</p>
+      <form id="forgotForm" class="auth-form">
+        <label for="forgotEmail">E-mail</label>
+        <input type="email" id="forgotEmail" autocomplete="email" required>
+        <p id="forgotMsg" class="form-msg"></p>
+        <button type="submit" class="btn btn-primary btn-block">Enviar link</button>
+      </form>
+      <p class="auth-switch"><a href="#" id="linkForgotToLogin">Voltar para o login</a></p>
+    </div>
+  </section>
+
+  <section class="screen screen-auth" id="screen-reset" data-scrollable>
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">●</span> BETFREE <span class="brand-accent">IA</span></div>
+      <h1 class="auth-title">Redefinir senha</h1>
+      <p class="auth-sub">Escolha uma nova senha para sua conta.</p>
+      <form id="resetForm" class="auth-form">
+        <label for="resetPassword">Nova senha</label>
+        <input type="password" id="resetPassword" autocomplete="new-password" minlength="6" required>
+        <label for="resetPasswordConfirm">Confirmar nova senha</label>
+        <input type="password" id="resetPasswordConfirm" autocomplete="new-password" minlength="6" required>
+        <p id="resetMsg" class="form-msg"></p>
+        <button type="submit" class="btn btn-primary btn-block">Salvar nova senha</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LANDING PAGE
+  ============================================================ -->
+  <section class="screen screen-landing" id="screen-landing" data-scrollable>
+
+    <nav class="landing-nav">
+      <div class="brand"><span class="brand-mark">●</span> BETFREE <span class="brand-accent">IA</span></div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-orb" aria-hidden="true"></div>
+      <p class="eyebrow">apoio diário · guiado por IA</p>
+      <h1>Recupere sua vida das apostas com ajuda da Inteligência Artificial.</h1>
+      <p class="hero-sub">Converse diariamente com uma IA treinada para apoiar pessoas que desejam abandonar o vício em apostas.</p>
+      <button class="btn btn-primary btn-block" id="btnStart">Começar Agora</button>
+      <p class="hero-note">Gratuito · Privado · Seus dados ficam só no seu celular</p>
+    </header>
+
+    <section class="landing-section" id="como-funciona">
+      <h2>Como funciona</h2>
+      <div class="step-list">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Avaliação inicial</h3>
+            <p>Perguntas rápidas para entender seu momento e montar seu perfil de risco.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Plano personalizado</h3>
+            <p>Você recebe planos de 7, 30 e 90 dias com tarefas diárias sob medida.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Acompanhamento diário</h3>
+            <p>Check-ins, exercícios, conversas com a IA e um botão de emergência sempre à mão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="beneficios">
+      <h2>Benefícios</h2>
+      <div class="benefit-grid">
+        <div class="benefit-card"><span class="benefit-icon">🧭</span><h3>Acompanhamento diário</h3><p>Check-ins e missões todos os dias.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">💬</span><h3>IA disponível 24h</h3><p>Converse sempre que precisar de apoio.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🧘</span><h3>Exercícios práticos</h3><p>Respiração, mindfulness e controle de impulsos.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🏆</span><h3>Conquistas</h3><p>Badges para celebrar cada etapa vencida.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">📊</span><h3>Relatórios</h3><p>Veja sua evolução em gráficos simples.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🆘</span><h3>Botão de emergência</h3><p>Apoio imediato nos momentos de maior vontade.</p></div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="depoimentos">
+      <h2>Depoimentos</h2>
+      <div class="testimonial-scroll">
+        <div class="testimonial-card">
+          <p>"Os check-ins diários me fizeram encarar o problema de frente. Hoje estou há 42 dias sem apostar."</p>
+          <span>— M., 34 anos <em>(depoimento fictício)</em></span>
+        </div>
+        <div class="testimonial-card">
+          <p>"O botão de emergência já me salvou de duas recaídas. Só de respirar 5 minutos, a vontade passa."</p>
+          <span>— R., 27 anos <em>(depoimento fictício)</em></span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Nunca me senti julgado. É como ter alguém do meu lado o tempo todo."</p>
+          <span>— C., 41 anos <em>(depoimento fictício)</em></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="faq">
+      <h2>Perguntas frequentes</h2>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <footer class="landing-footer">
+      <button class="btn btn-primary btn-block" id="btnStart2">Começar Agora</button>
+      <p class="footer-disclaimer">BETFREE IA é uma ferramenta de apoio e não substitui tratamento profissional. Se você está em crise, procure ajuda especializada imediatamente.</p>
+      <p class="footer-help">Precisa de ajuda agora? <strong>CVV — 188</strong> (ligação gratuita, 24h)</p>
+      <p class="footer-copy">© 2026 BETFREE IA</p>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       ONBOARDING / AVALIAÇÃO INICIAL
+  ============================================================ -->
+  <section class="screen screen-onboarding" id="screen-onboarding" data-scrollable>
+    <div class="onb-header">
+      <button class="icon-btn" id="onbBack" aria-label="Voltar">←</button>
+      <div class="onb-progress"><div class="onb-progress-fill" id="onbProgressFill"></div></div>
+    </div>
+    <div class="onb-body" id="onbBody"></div>
+  </section>
+
+  <!-- ============================================================
+       APP SHELL (post-onboarding)
+  ============================================================ -->
+  <section class="screen app-shell" id="app-shell">
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <div class="app-screen active" id="screen-dashboard" data-scrollable>
+      <div class="app-topbar">
+        <div>
+          <p class="topbar-greeting" id="dashGreeting">Olá,</p>
+          <p class="topbar-name" id="dashName">👋</p>
+        </div>
+        <button class="icon-btn" id="btnSettings" aria-label="Configurações">⚙️</button>
+      </div>
+
+      <div class="quote-card" id="dashQuote"></div>
+
+      <div class="stat-grid">
+        <div class="stat-card highlight">
+          <span class="stat-value" id="statDays">0</span>
+          <span class="stat-label">dias sem apostar</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statMoney">R$0</span>
+          <span class="stat-label">economizado</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statStreak">0🔥</span>
+          <span class="stat-label">sequência de check-ins</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statLevel">1</span>
+          <span class="stat-label">nível de recuperação</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Meta atual</h3></div>
+        <div class="glass-card" id="dashGoalCard"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Missão de hoje</h3></div>
+        <div class="glass-card mission-card" id="dashMission"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Check-in de hoje</h3></div>
+        <div class="glass-card" id="dashCheckinCard"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Última conquista</h3></div>
+        <div class="glass-card badge-card" id="dashBadge"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Atividades recentes</h3></div>
+        <div class="glass-card" id="dashActivity"></div>
+      </div>
+
+      <!-- ====== NOVO: ATALHO PARA O ASSISTENTE ESPECIALIZADO ====== -->
+      <div class="section-block">
+        <div class="section-head"><h3>Assistente especializado</h3></div>
+        <button class="glass-card feature-launch-card" id="btnOpenAssistant" type="button">
+          <span class="feature-launch-icon">🧠</span>
+          <div class="feature-launch-info">
+            <h4>Assistente BETFREE IA</h4>
+            <p>Converse com uma IA dedicada exclusivamente a te apoiar a parar de apostar.</p>
+          </div>
+          <span class="feature-launch-arrow">›</span>
+        </button>
+      </div>
+
+      <!-- ====== NOVO: ATALHO PARA O BLOQUEADOR INTELIGENTE ====== -->
+      <div class="section-block">
+        <div class="section-head"><h3>Bloqueador inteligente</h3></div>
+        <button class="glass-card feature-launch-card" id="btnOpenBlocker" type="button">
+          <span class="feature-launch-icon">🛡️</span>
+          <div class="feature-launch-info">
+            <h4>Bloqueador de sites e apps</h4>
+            <p>Organize sua lista de bloqueio e ative barreiras reais no seu dispositivo.</p>
+          </div>
+          <span class="feature-launch-arrow">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ---------- EXERCÍCIOS ---------- -->
+    <div class="app-screen" id="screen-exercises" data-scrollable>
+      <div class="app-topbar">
+        <p class="screen-title">Exercícios de hoje</p>
+      </div>
+      <p class="screen-sub">Selecionados para você hoje. Faça no seu ritmo.</p>
+      <div id="exerciseList" class="exercise-list"></div>
+    </div>
+
+    <!-- ---------- CHAT IA ---------- -->
+    <div class="app-screen" id="screen-chat">
+      <div class="app-topbar chat-topbar">
+        <div class="chat-topbar-info">
+          <span class="chat-avatar">🤖</span>
+          <div>
+            <p class="screen-title">IA de Apoio</p>
+            <p class="chat-status">● online — aqui pra te ouvir</p>
+          </div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages" data-scrollable></div>
+      <div class="chat-quick-replies" id="chatQuickReplies"></div>
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Escreva algo..." autocomplete="off" maxlength="500">
+        <button type="submit" class="chat-send-btn" aria-label="Enviar">➤</button>
+      </form>
+    </div>
+
+    <!-- ---------- PROGRESSO / RELATÓRIOS ---------- -->
+    <div class="app-screen" id="screen-progress" data-scrollable>
+      <div class="app-topbar">
+        <p class="screen-title">Seu progresso</p>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Dias consecutivos</h3></div>
+        <div class="glass-card chart-card"><canvas id="chartStreak"></canvas></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Humor da semana</h3></div>
+        <div class="glass-card chart-card"><canvas id="chartMood"></canvas></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Exercícios concluídos</h3></div>
+        <div class="glass-card chart-card"><canvas id="chartExercises"></canvas></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Economia acumulada</h3></div>
+        <div class="glass-card chart-card"><canvas id="chartSavings"></canvas></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Seus principais gatilhos</h3></div>
+        <div class="glass-card" id="triggerSummaryCard"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Histórico de resistência</h3></div>
+        <div class="glass-card" id="resistanceHistoryCard"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Conquistas</h3></div>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Plano personalizado</h3></div>
+        <div class="plan-tabs">
+          <button class="plan-tab active" data-plan="7">7 dias</button>
+          <button class="plan-tab" data-plan="30">30 dias</button>
+          <button class="plan-tab" data-plan="90">90 dias</button>
+        </div>
+        <div class="glass-card" id="planContent"></div>
+      </div>
+    </div>
+
+    <!-- ---------- PERFIL / CONFIGURAÇÕES ---------- -->
+    <div class="app-screen" id="screen-profile" data-scrollable>
+      <div class="app-topbar">
+        <p class="screen-title">Perfil</p>
+      </div>
+
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar">🙂</div>
+        <p class="profile-name" id="profileName">—</p>
+        <p class="profile-risk" id="profileRisk">—</p>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Configurações</h3></div>
+        <div class="glass-card settings-list">
+          <div class="settings-row">
+            <label for="inputName">Nome</label>
+            <input type="text" id="inputName" maxlength="30">
+          </div>
+          <div class="settings-row">
+            <label for="inputGoal">Meta atual</label>
+            <input type="text" id="inputGoal" maxlength="60" placeholder="Ex: Chegar a 30 dias sem apostar">
+          </div>
+          <div class="settings-row">
+            <label for="inputLoss">Valor médio perdido por dia (R$)</label>
+            <input type="number" id="inputLoss" min="0" step="1">
+          </div>
+          <div class="settings-row settings-row-toggle">
+            <label for="toggleDark">Modo escuro</label>
+            <input type="checkbox" id="toggleDark" checked>
+          </div>
+          <button class="btn btn-secondary btn-block" id="btnSaveSettings">Salvar alterações</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Dados</h3></div>
+        <div class="glass-card settings-list">
+          <button class="btn btn-ghost btn-block" id="btnExport">Exportar progresso (.json)</button>
+          <button class="btn btn-ghost btn-block btn-danger" id="btnClear">Limpar todos os dados</button>
+          <button class="btn btn-ghost btn-block" id="btnLogoutProfile">Sair da conta</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="glass-card disclaimer-card">
+          <p><strong>Aviso importante:</strong> o BETFREE IA é uma ferramenta de apoio e autoajuda. Ele não substitui acompanhamento médico, psicológico ou psiquiátrico. Se você estiver em sofrimento grave ou pensando em se machucar, procure ajuda profissional imediatamente ou ligue para o <strong>CVV — 188</strong>.</p>
+        </div>
+      </div>
+
+      <p class="version-tag">BETFREE IA · v1.0</p>
+    </div>
+
+    <!-- ---------- BOTTOM NAVIGATION ---------- -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-target="screen-dashboard">
+        <span class="nav-icon">🏠</span><span>Início</span>
+      </button>
+      <button class="nav-item" data-target="screen-exercises">
+        <span class="nav-icon">🧘</span><span>Exercícios</span>
+      </button>
+      <button class="nav-item nav-item-center" data-target="screen-chat">
+        <span class="nav-icon">💬</span><span>Chat IA</span>
+      </button>
+      <button class="nav-item" data-target="screen-progress">
+        <span class="nav-icon">📊</span><span>Progresso</span>
+      </button>
+      <button class="nav-item" data-target="screen-profile">
+        <span class="nav-icon">👤</span><span>Perfil</span>
+      </button>
+    </nav>
+
+    <!-- ---------- EMERGENCY BUTTON (fixed) ---------- -->
+    <button class="emergency-btn" id="emergencyBtn">
+      <span class="emergency-pulse"></span>
+      🆘 Estou com vontade de apostar
+    </button>
+  </section>
+
+  <!-- ============================================================
+       EMERGENCY SCREEN (overlay)
+  ============================================================ -->
+  <section class="screen screen-emergency" id="screen-emergency" data-scrollable>
+    <button class="icon-btn emergency-close" id="emergencyClose" aria-label="Fechar">✕</button>
+    <div class="emergency-body">
+      <div class="breathing-orb" id="breathingOrb">
+        <div class="breathing-orb-core"></div>
+        <span class="breathing-label" id="breathingLabel">Inspire</span>
+      </div>
+      <p class="emergency-eyebrow">Pare por um momento</p>
+      <h2>Essa vontade pode passar. Vamos atravessar esses próximos minutos juntos.</h2>
+      <p class="emergency-msg">Você já conseguiu resistir antes e pode conseguir novamente. Fique aqui comigo por alguns minutos.</p>
+
+      <div class="emergency-timer" id="emergencyTimer">05:00</div>
+      <button class="btn btn-primary btn-block" id="btnStartBreathing">Iniciar respiração guiada</button>
+
+      <div class="emergency-phrases" id="emergencyPhrases"></div>
+
+      <div class="emergency-actions">
+        <p class="emergency-actions-title">Enquanto isso, tente:</p>
+        <div class="quick-action-grid">
+          <button class="quick-action" data-msg="Beba um copo de água devagar, prestando atenção em cada gole.">💧 Beber água</button>
+          <button class="quick-action" data-msg="Ligue para alguém de confiança agora e converse por alguns minutos.">📞 Ligar para alguém</button>
+          <button class="quick-action" data-msg="Coloque uma música que você gosta e ouça com atenção total.">🎵 Ouvir música</button>
+          <button class="quick-action" data-msg="Levante e caminhe por 5 minutos, mesmo que seja dentro de casa.">🚶 Caminhar</button>
+        </div>
+      </div>
+
+      <div class="emergency-support-actions">
+        <button class="btn btn-secondary btn-block" id="btnIdentifyTrigger">🔎 Identificar o que desencadeou essa vontade</button>
+        <button class="btn btn-secondary btn-block" id="btnExerciseFromEmergency">🧘 Fazer um exercício rápido</button>
+        <button class="btn btn-secondary btn-block" id="btnEmergencyToChat">💬 Conversar com a IA agora</button>
+        <button class="btn btn-primary btn-block" id="btnResisted">✅ Registrar que resisti à vontade</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NOVO: TELA DO ASSISTENTE BETFREE IA (especializado)
+  ============================================================ -->
+  <section class="screen screen-assistant" id="screen-assistant">
+    <div class="feature-screen-topbar">
+      <button class="icon-btn" id="assistantClose" aria-label="Voltar">←</button>
+      <div class="feature-screen-title-wrap">
+        <span class="chat-avatar">🧠</span>
+        <div>
+          <p class="screen-title">Assistente BETFREE IA</p>
+          <p class="chat-status">● especializado em apoio ao vício em apostas</p>
+        </div>
+      </div>
+    </div>
+    <div class="chat-messages" id="assistantMessages" data-scrollable></div>
+    <div class="chat-quick-replies" id="assistantQuickReplies"></div>
+    <form class="chat-input-bar" id="assistantForm">
+      <input type="text" id="assistantInput" placeholder="Pergunte sobre vontade, ansiedade, recaída..." autocomplete="off" maxlength="500">
+      <button type="submit" class="chat-send-btn" aria-label="Enviar">➤</button>
+    </form>
+  </section>
+
+  <!-- ============================================================
+       NOVO: TELA DO BLOQUEADOR INTELIGENTE
+  ============================================================ -->
+  <section class="screen screen-blocker" id="screen-blocker">
+    <div class="feature-screen-topbar">
+      <button class="icon-btn" id="blockerClose" aria-label="Voltar">←</button>
+      <div class="feature-screen-title-wrap">
+        <span class="chat-avatar">🛡️</span>
+        <div>
+          <p class="screen-title">Bloqueador Inteligente</p>
+          <p class="chat-status">● sites e apps de apostas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blocker-body" data-scrollable>
+      <div class="glass-card blocker-notice">
+        <p><strong>Como funciona:</strong> por limitação de segurança dos navegadores, nenhum site — incluindo este — consegue bloquear outros sites ou aplicativos diretamente via HTML, CSS ou JavaScript. Isso só é possível usando recursos do próprio sistema operacional, do navegador ou do roteador. Aqui você organiza sua lista pessoal de bloqueio e segue o passo a passo para ativar um bloqueio real no seu dispositivo.</p>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Sua lista de bloqueio</h3></div>
+        <div class="glass-card">
+          <div class="blocker-add-row">
+            <input type="text" id="blockerInput" placeholder="Ex: bet365.com ou nome do app" maxlength="60">
+            <button class="btn btn-primary" id="blockerAddBtn" type="button">Adicionar</button>
+          </div>
+          <div id="blockerList" class="blocker-list"></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head"><h3>Ative o bloqueio real no seu dispositivo</h3></div>
+        <div class="blocker-guide-tabs" id="blockerGuideTabs">
+          <button class="guide-tab active" data-guide="android">Android</button>
+          <button class="guide-tab" data-guide="ios">iPhone</button>
+          <button class="guide-tab" data-guide="desktop">Windows/Mac</button>
+          <button class="guide-tab" data-guide="router">Roteador Wi-Fi</button>
+        </div>
+        <div class="glass-card" id="blockerGuideContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DAILY CHECK-IN MODAL
+  ============================================================ -->
+  <div class="modal-overlay" id="checkinOverlay">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h2>Check-in diário</h2>
+
+      <p class="modal-question">Você apostou hoje?</p>
+      <div class="choice-row" id="checkinBetChoice">
+        <button class="choice-btn" data-value="nao">Não</button>
+        <button class="choice-btn" data-value="sim">Sim</button>
+      </div>
+
+      <p class="modal-question">Como está seu humor?</p>
+      <div class="mood-grid" id="checkinMoodChoice">
+        <button class="mood-btn" data-value="ansioso">😰<span>Ansioso</span></button>
+        <button class="mood-btn" data-value="triste">😢<span>Triste</span></button>
+        <button class="mood-btn" data-value="feliz">😊<span>Feliz</span></button>
+        <button class="mood-btn" data-value="motivado">💪<span>Motivado</span></button>
+        <button class="mood-btn" data-value="estressado">😣<span>Estressado</span></button>
+        <button class="mood-btn" data-value="esperancoso">🌱<span>Esperançoso</span></button>
+      </div>
+
+      <p class="modal-question">Como foi o seu dia?</p>
+      <textarea id="checkinNote" rows="3" placeholder="Escreva livremente (opcional)..."></textarea>
+
+      <button class="btn btn-primary btn-block" id="btnSaveCheckin" disabled>Salvar check-in</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TRIGGER (GATILHO) MODAL
+  ============================================================ -->
+  <div class="modal-overlay" id="triggerOverlay">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h2>O que despertou essa vontade?</h2>
+      <p class="modal-question">Escolha a opção mais próxima do que você está sentindo agora.</p>
+      <div class="trigger-grid" id="triggerGrid">
+        <button class="trigger-btn" data-value="Ansiedade">😰 Ansiedade</button>
+        <button class="trigger-btn" data-value="Tédio">🥱 Tédio</button>
+        <button class="trigger-btn" data-value="Estresse">😣 Estresse</button>
+        <button class="trigger-btn" data-value="Problemas financeiros">💸 Problemas financeiros</button>
+        <button class="trigger-btn" data-value="Solidão">🌙 Solidão</button>
+        <button class="trigger-btn" data-value="Vontade de recuperar dinheiro">🔁 Recuperar dinheiro</button>
+        <button class="trigger-btn" data-value="Influência de amigos">👥 Influência de amigos</button>
+        <button class="trigger-btn" data-value="Conteúdo/propaganda de apostas">📱 Propaganda de apostas</button>
+        <button class="trigger-btn" data-value="Outro">✏️ Outro</button>
+      </div>
+      <button class="btn btn-ghost btn-block" id="btnTriggerClose">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       EXERCISE DETAIL MODAL
+  ============================================================ -->
+  <div class="modal-overlay" id="exerciseOverlay">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <span class="exercise-modal-icon" id="exModalIcon">🧘</span>
+      <h2 id="exModalTitle">Exercício</h2>
+      <p class="exercise-modal-time" id="exModalTime">5 min</p>
+      <p class="exercise-modal-desc" id="exModalDesc"></p>
+
+      <div class="exercise-progress-wrap">
+        <div class="exercise-progress-bar"><div class="exercise-progress-fill" id="exProgressFill"></div></div>
+        <span id="exProgressLabel">0%</span>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btnExerciseAction">Iniciar</button>
+      <button class="btn btn-ghost btn-block" id="btnExerciseClose">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BADGE UNLOCK TOAST
+  ============================================================ -->
+  <div class="badge-toast" id="badgeToast">
+    <span class="badge-toast-icon" id="badgeToastIcon">🏆</span>
+    <div>
+      <p class="badge-toast-title">Conquista desbloqueada!</p>
+      <p class="badge-toast-name" id="badgeToastName"></p>
+    </div>
+  </div>
+
+</div><!-- /phone-screen -->
+</div><!-- /phone-frame -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<!-- script.js NÃO é carregado aqui: o auth.js só o injeta depois de
+     confirmar login + aprovação, garantindo que o app real nunca fica
+     acessível sem autenticação. -->
+</body>
+</html>

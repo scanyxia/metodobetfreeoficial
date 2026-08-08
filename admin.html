@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrativo — BET FREE IA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+<div id="adminGate" class="admin-gate">
+  <p>Verificando acesso…</p>
+</div>
+
+<div id="adminLoginWrap" class="admin-login-wrap" style="display:none">
+  <form id="adminLoginForm" class="admin-login-card">
+    <h1>Painel Administrativo</h1>
+    <p class="admin-sub">BET FREE IA</p>
+    <label for="adminEmail">Login</label>
+    <input type="text" id="adminEmail" autocomplete="username" placeholder="metodobetfree" required>
+    <label for="adminPassword">Senha</label>
+    <input type="password" id="adminPassword" autocomplete="current-password" required>
+    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    <p id="adminLoginError" class="form-msg"></p>
+  </form>
+</div>
+
+<div id="adminDenied" class="admin-denied" style="display:none">
+  <h1>Acesso negado</h1>
+  <p>Esta área é restrita ao administrador do BET FREE IA.</p>
+  <button id="adminDeniedLogout" class="btn btn-ghost">Sair</button>
+</div>
+
+<main id="adminPanel" class="admin-panel" style="display:none">
+  <header class="admin-header">
+    <div>
+      <h1>Painel Administrativo</h1>
+      <p class="admin-sub">BET FREE IA</p>
+    </div>
+    <button id="adminLogout" class="btn btn-ghost">Sair</button>
+  </header>
+
+  <section class="admin-stats">
+    <div class="admin-stat-card">
+      <span class="admin-stat-value" id="statTotal">0</span>
+      <span class="admin-stat-label">total de usuários</span>
+    </div>
+    <div class="admin-stat-card admin-stat-pending">
+      <span class="admin-stat-value" id="statPending">0</span>
+      <span class="admin-stat-label">pendentes</span>
+    </div>
+    <div class="admin-stat-card admin-stat-active">
+      <span class="admin-stat-value" id="statActive">0</span>
+      <span class="admin-stat-label">ativos</span>
+    </div>
+    <div class="admin-stat-card admin-stat-blocked">
+      <span class="admin-stat-value" id="statBlocked">0</span>
+      <span class="admin-stat-label">bloqueados</span>
+    </div>
+  </section>
+
+  <section class="admin-toolbar">
+    <input type="text" id="adminSearch" placeholder="Buscar por nome ou e-mail...">
+    <div class="admin-filter-tabs" id="adminFilterTabs">
+      <button class="admin-filter-tab active" data-filter="todos">Todos</button>
+      <button class="admin-filter-tab" data-filter="pendente">Pendentes</button>
+      <button class="admin-filter-tab" data-filter="ativo">Ativos</button>
+      <button class="admin-filter-tab" data-filter="bloqueado">Bloqueados</button>
+    </div>
+    <button id="adminRefresh" class="btn btn-secondary">Atualizar</button>
+  </section>
+
+  <section class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Cadastro</th>
+          <th>Último acesso</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+    <p id="adminEmptyMsg" class="admin-empty-msg" style="display:none">Nenhum usuário encontrado.</p>
+  </section>
+
+  <section class="admin-detail" id="adminDetail" style="display:none">
+    <div class="admin-detail-card">
+      <button class="icon-btn admin-detail-close" id="adminDetailClose" aria-label="Fechar">✕</button>
+      <h2 id="adminDetailName">—</h2>
+      <p id="adminDetailEmail" class="admin-sub">—</p>
+      <p class="admin-detail-label">Acessos recentes (dispositivo/navegador)</p>
+      <div id="adminDetailSessions" class="admin-session-list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
