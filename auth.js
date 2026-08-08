@@ -190,23 +190,30 @@
       .eq('id', user.id)
       .maybeSingle();
 
-    if (error || !profile) {
-      showScreen('screen-login');
-      setFormMessage('loginError', 'Não foi possível carregar seu cadastro. Tente novamente em instantes.', true);
-      return;
-    }
+   if (error || !profile) {
+  showScreen('screen-login');
+  setFormMessage('loginError', 'Não foi possível carregar seu cadastro. Tente novamente em instantes.', true);
+  return;
+}
 
-    if (profile.status === 'bloqueado') {
-      showScreen('screen-blocked');
-      return;
-    }
-    if (profile.status === 'pendente') {
-      showScreen('screen-pending');
-      return;
-    }
-    // status === 'ativo'
-    showScreen('screen-authgate');
-    await enterApprovedApp(user, profile);
+if (profile.role === 'admin') {
+  window.location.href = 'admin.html';
+  return;
+}
+
+if (profile.status === 'bloqueado') {
+  showScreen('screen-blocked');
+  return;
+}
+
+if (profile.status === 'pendente') {
+  showScreen('screen-pending');
+  return;
+}
+
+// status === 'ativo'
+showScreen('screen-authgate');
+await enterApprovedApp(user, profile);
   }
 
   /* ---------------------------------------------------------------------
