@@ -17,8 +17,8 @@
      Veja o passo a passo em SETUP-BETFREE-IA.md.
 ========================================================================= */
 
-const SUPABASE_URL = 'COLE_AQUI_A_URL_DO_SEU_PROJETO_SUPABASE';
-const SUPABASE_ANON_KEY = 'COLE_AQUI_A_ANON_PUBLIC_KEY_DO_SEU_PROJETO_SUPABASE';
+const SUPABASE_URL = 'https://adbsjzaeefomsqtrmyot.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable_tGQ6C1Jb9TWLgJ2hAmJsmw_gFa6YJgq';
 
 // Cliente único, reutilizado por auth.js, script.js (via BFAuth) e admin.js
 window.supabaseClient = (SUPABASE_URL.startsWith('http'))
